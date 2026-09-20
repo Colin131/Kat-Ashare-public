@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kat-ashare://schemas/cash_events.schema.json",
+  "title": "KAT-Ashare Colin-confirmed non-trade cash events",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "events"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "type",
+          "symbol",
+          "amount_cny",
+          "effective_date",
+          "received_at_bj",
+          "reported_at_bj",
+          "source",
+          "source_ref",
+          "status",
+          "currency"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{5,127}$"
+          },
+          "type": {
+            "enum": ["CASH_DIVIDEND", "DEPOSIT", "WITHDRAWAL", "CANCELLATION"]
+          },
+          "symbol": {
+            "type": ["string", "null"],
+            "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"
+          },
+          "amount_cny": {"type": ["number", "null"], "multipleOf": 0.01},
+          "effective_date": {"type": ["string", "null"], "format": "date"},
+          "received_at_bj": {"type": ["string", "null"], "minLength": 16},
+          "reported_at_bj": {"type": "string", "minLength": 16},
+          "source": {"const": "COLIN_CONFIRMED"},
+          "source_ref": {"type": "string", "minLength": 1},
+          "status": {"const": "CONFIRMED"},
+          "currency": {"const": "CNY"},
+          "note": {"type": ["string", "null"]},
+          "correction_of": {
+            "type": ["string", "null"],
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{5,127}$"
+          },
+          "capital_flow_scope": {
+            "type": ["string", "null"],
+            "enum": ["EXTERNAL_MANAGED_CAPITAL", null]
+          },
+          "application_status": {
+            "enum": ["APPLIED", "PENDING_RECONCILIATION"]
+          }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"type": {"const": "CASH_DIVIDEND"}}},
+            "then": {
+              "properties": {
+                "symbol": {"type": "string"},
+                "amount_cny": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {"type": {"enum": ["DEPOSIT", "WITHDRAWAL"]}}
+            },
+            "then": {
+              "properties": {
+                "symbol": {"type": "null"},
+                "amount_cny": {"type": "number", "exclusiveMinimum": 0},
+                "capital_flow_scope": {"const": "EXTERNAL_MANAGED_CAPITAL"}
+              },
+              "required": ["capital_flow_scope"]
+            }
+          },
+          {
+            "if": {"properties": {"type": {"const": "CANCELLATION"}}},
+            "then": {
+              "properties": {
+                "symbol": {"type": "null"},
+                "amount_cny": {"type": "null"},
+                "correction_of": {"type": "string"}
+              },
+              "required": ["correction_of"]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

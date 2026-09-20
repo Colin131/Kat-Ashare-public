@@ -1,0 +1,81 @@
+__pycache__/
+*.py[cod]
+
+# Local runtime state and execution evidence. These files may contain broker,
+# account, order, or position information and must remain on the local desk.
+state/
+ledger/
+/journal/
+/output/
+/memory/research-log.md
+/memory/2026-*.md
+/memory/internal_account_reporting.md
+/memory/routine_cash_events.md
+.codex/research_phase_active.json
+journal/INDEX.md
+journal/decisions/
+journal/orders/
+journal/cash_events/
+journal/fill_events/
+journal/post_mortems/
+
+# Local research evidence and derived outputs.
+research/data/
+research/backtests/
+research/notes/
+research/session_residue/
+research/artifacts/
+research/orders/
+research/__pycache__/
+research/reports/
+research/scout/
+research/scripts/
+!research/scripts/
+!research/scripts/*.py
+
+# Local company-dossier truth data. The builder, schema, tests, and operating
+# contract are tracked; generated research indexes/cards stay on the live desk.
+research/company_dossiers/index.jsonl
+research/company_dossiers/current/
+research/company_dossiers/parallel_validation.jsonl
+research/company_dossiers/latest_recall.json
+
+# Local generated company-fact index, endpoint caches, triggers, and benchmarks.
+research/company_fact_index/index.jsonl
+research/company_fact_index/cache/
+research/company_fact_index/last_run.json
+research/company_fact_index/latest_triggers.json
+research/company_fact_index/scout_integration_last_run.json
+research/company_fact_index/scout_parallel_validation.jsonl
+state/company_fact_index_benchmarks/
+research/scout_union/
+
+# Local caches, logs, and QMT snapshots.
+.cache/
+.pytest_cache/
+qmt_snapshots/
+scripts/*qmt*.py
+# The following full-QMT bridge components are credential-free, fail-closed,
+# and required by tracked scheduler/tests. Keep local snapshots and legacy
+# ad-hoc QMT utilities ignored, but version these audited implementations.
+!scripts/qmt_builtin_readonly_exporter.py
+!scripts/qmt_builtin_snapshot_accept.py
+!scripts/qmt_builtin_canonical_sync.py
+!scripts/qmt_bridge_worker.py
+!scripts/qmt_readonly_snapshot.py
+!scripts/qmt_snapshot_reconcile.py
+scripts/analyze_qmt_snapshot.py
+scripts/apply_full_account_takeover.py
+*.log
+
+# Local scratch/render intermediates. Final user-facing artifacts live under
+# output/ and may be versioned deliberately.
+tmp/
+pytest-of-*/
+/0.0001
+/1E-09
+
+# Local secrets. Never commit API tokens.
+.env
+.env.*
+!.env.example

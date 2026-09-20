@@ -1,0 +1,168 @@
+{
+  "_template_meta": {
+    "description": "SPGI 2026-07-30 Q2 print pre-print state file template. Type: 7/29 BJ EOD CIO writes actuals + 7/30 ET 08:00 print time fills in disclosed numbers + post-print 决策 logged. Pattern analogous to research/notes/2026-06-27_CI_pre_trigger_playbook_addendum_730_doublerisk.md §1E. Critical operational prerequisite for 7/30 thesis-verify + invalidation check + potential thesis_break_exit + Phase 2 add-on re-evaluation.",
+    "_template_created": "2026-06-29 01:25 BJ",
+    "_template_canonical_path": "research/templates/spgi_pre_print_state_template.json",
+    "_usage_at_runtime": "7/29 BJ EOD: cp templates/spgi_pre_print_state_template.json tmp/spgi_pre_print_state_20260730.json; fill in 7/29 close values; 7/30 ET 08:00 print: fill in disclosed actuals; 7/30 BJ 20:30 EOD: write decision + execute INBOX entry + risk_gate run if applicable",
+    "_charter_reference": "v0.10 §5c (C) 10% NAV per-decision Δsize / §6 rule 7 actuals-over-guidance / sub-principle 6.15 numeric cross-unit verify / sub-principle 6.16 dashboard render verify after state writes",
+    "_calibration_entry": "state/calibration.json id spgi-2026-06-25-long"
+  },
+
+  "schema_version": 1,
+  "symbol": "SPGI",
+  "print_date_et": "2026-07-30",
+  "print_date_bj": "2026-07-30 20:00 BJ (= 08:00 ET 7/30)",
+  "as_of_at_pre_print_write": null,
+  "as_of_at_post_print_write": null,
+
+  "position_state_at_7_29_eod_bj": {
+    "shares": null,
+    "cost_basis_usd": null,
+    "fx_used": 7.10,
+    "cost_basis_cny": null,
+    "stop_usd": 375.0,
+    "stop_pct_from_entry": "-6.9%",
+    "target_low_usd": 490.0,
+    "target_high_usd": 535.0,
+    "horizon_months_remaining": null,
+    "current_price_usd_7_29_close": null,
+    "unrealized_pnl_usd": null,
+    "unrealized_pnl_cny": null,
+    "unrealized_pct": null,
+    "stop_buffer_pct_from_close": null,
+    "stop_distance_usd": null,
+    "stop_distance_cny": null,
+    "_verify_size_pct_nav": "(shares × close × fx) / 50000 × 100 = X% — sub-principle 6.15"
+  },
+
+  "thesis_break_invalidation_checks_at_7_29_eod_bj": {
+    "_check_1_billed_issuance_lt_5pct": {
+      "threshold": "Q2 billed issuance YoY < 5%",
+      "current_state": "PENDING 2026-07-30 Q2 print",
+      "expected_outcome": "Q1 2026 was +13% → Q2 expected >5% normalization; <5% = thesis broken (debt-wall refi tailwind insufficient)"
+    },
+    "_check_2_stranded_gt_100M": {
+      "threshold": "post-spin stranded > $100M pre-tax",
+      "current_state": "PENDING 2026-07-07~14 8-K OR 7/30 Q2 print disclosure",
+      "expected_outcome": "analyst推算 stranded ≈ $75M → favorable; >$100M = thesis weak"
+    },
+    "_check_3_close_lt_375": {
+      "threshold": "SPGI close < $375 mechanical stop",
+      "current_state": null,
+      "buffer_from_close_usd": null,
+      "buffer_from_close_pct": null
+    },
+    "_check_4_mco_discount_lt_10pct": {
+      "threshold": "SPGI implied P/E discount vs MCO < 10%",
+      "spgi_price_at_7_29_close_usd": null,
+      "mco_price_at_7_29_close_usd": null,
+      "spgi_fwd_pe": null,
+      "mco_fwd_pe": null,
+      "implied_pe_discount_pct": null,
+      "buffer_from_threshold_pp": null,
+      "_narrowing_trajectory_since_6_26": "6/26 11.13% → 7/29 X% (rate of compression per session)"
+    }
+  },
+
+  "q2_print_actuals_to_fill_at_7_30_et_0800": {
+    "_print_release_time": "2026-07-30 08:00 ET / 20:00 BJ (standard pre-market)",
+    "billed_issuance_q2_yoy_pct": null,
+    "_billed_issuance_verdict": "≥5% = thesis confirm / <5% = invalidation #1 trigger",
+    "ratings_revenue_yoy_pct": null,
+    "ratings_revenue_q2_absolute_usd_b": null,
+    "_ratings_revenue_check": "Q1 was +13%; Q2 expected similar normalize",
+    "stranded_costs_post_spin_pre_tax_usd_m": null,
+    "_stranded_verdict": "≤$75M = strongly favorable / $75-100M = neutral / >$100M = invalidation #2 trigger",
+    "fy26_eps_guide_action": null,
+    "_fy26_eps_guide_options": ["reaffirmed", "raised", "lowered", "withdrawn", "silent"],
+    "fy26_eps_guide_new_range_usd": null,
+    "capital_iq_ai_revenue_pct_of_total": null,
+    "_capital_iq_ai_check": "current ~6% (analyst推算); if >10% pre-disclosed = AI threat priced-in already / if <5% = still small",
+    "debt_wall_refi_color_disclosed": null,
+    "_debt_wall_check": "look for 'refinancing wall' / 'Y2027-2028 maturity' commentary; mgmt explicit acknowledge tailwind = strong confirm",
+    "mco_pricing_intraday_comparison_pct": null,
+    "_mco_check_intraday_or_close": "SPGI -X% vs MCO -Y% post-print = SPGI-specific or sector reaction"
+  },
+
+  "decision_tree_at_7_30_bj_20_30_eod": {
+    "_evaluation_order": "(1) thesis_break_exit invalidation any check fail → IMMEDIATE EXIT ALL regardless other / (2) if no invalidation → guide / billed issuance / stranded triple check / (3) if all 3 strong → HOLD + add-on reconsideration (DEFERRED to Phase 2 per Colin directive remains binding) / (4) if mixed → HOLD + monitor 7/30 BJ EOD + 7/31 NYC tape",
+
+    "_path_a_thesis_broken_exit": {
+      "trigger_conditions_any": [
+        "billed issuance <5%",
+        "stranded >$100M",
+        "FY26 guide CUT or WITHDRAWN",
+        "MCO discount < 10% at 7/30 close (mechanical)",
+        "close <$375 (mechanical stop)"
+      ],
+      "action": "EXIT ALL SPGI shares at 7/30 NYC close OR 7/31 NYC open per Alpaca constraints",
+      "calibration_resolution": "status: resolved (resolution_type: thesis_broken_exit / negative outcome P=0.57 fail)",
+      "post_action": [
+        "INBOX URGENT entry: SPGI exited at $X = -Y% from entry (cost basis $402.55)",
+        "reflection officer brief: SPGI thesis broken root cause + lessons",
+        "predictions.csv update resolution",
+        "news_watchlist SPGI remove",
+        "positions.json SPGI remove + cash 加回",
+        "us_armed_concentration cap members remove SPGI = [NFLX, CHTR, REZI]"
+      ]
+    },
+
+    "_path_b_thesis_strong_confirm_hold": {
+      "trigger_conditions_all": [
+        "billed issuance ≥5%",
+        "stranded ≤$75M",
+        "FY26 guide reaffirmed OR raised",
+        "MCO discount ≥10%",
+        "close ≥$375"
+      ],
+      "action": "HOLD SPGI 10% / continue toward target $490-535 阶梯式 scale-out plan / horizon 5-7 mo remaining",
+      "_phase_2_add_on_reconsideration_status": "DEFERRED PER COLIN 6/27 DIRECTIVE — even if all 5 conditions PASS, add_on_status DEFERRED_TO_PHASE_2 binding until system validation (Sharpe ≥0.7 + n=10+ closed). 7/30 strong confirm 不解除 defer。",
+      "calibration_resolution": "status: open (continue; partial intermediate verify)",
+      "post_action": [
+        "INBOX FYI entry: SPGI Q2 thesis strongly confirmed",
+        "predictions.csv mid-period note",
+        "monitor 7/30 BJ 21:30 → 7/31 BJ 04:00 price action"
+      ]
+    },
+
+    "_path_c_mixed_hold_monitor": {
+      "trigger_conditions": "any subset of strong confirm but not all 5; no invalidation triggered",
+      "action": "HOLD SPGI 10% with elevated monitoring",
+      "post_action": [
+        "INBOX 待决策 entry: SPGI Q2 mixed signals",
+        "set 7/31 BJ EOD review checkpoint",
+        "potentially tighten stop from $375 → $385 (-4% trail) if thesis weakening but not broken"
+      ]
+    }
+  },
+
+  "post_print_execution_checklist_for_7_30_bj_20_30": [
+    "[ ] 1. Q2 actuals 全部数字 fetched + filled in q2_print_actuals_to_fill_at_7_30_et_0800 section",
+    "[ ] 2. thesis_break_invalidation 4 checks 重 evaluate with new data",
+    "[ ] 3. decision tree path identified (A / B / C)",
+    "[ ] 4. if Path A: run risk_gate.py for exit order; if Path B/C: skip risk_gate",
+    "[ ] 5. update state/positions.json SPGI section if exit",
+    "[ ] 6. update state/calibration.json SPGI resolution if Path A",
+    "[ ] 7. update state/INBOX.md with URGENT / FYI / 待决策 entry per path",
+    "[ ] 8. update ledger/predictions.csv resolution if Path A",
+    "[ ] 9. sub-principle 6.16: dashboard HTTP fetch + grep verify all renders consistent",
+    "[ ] 10. STATE.md checkpoint entry on Q2 outcome",
+    "[ ] 11. if Path A exit: Colin Alpaca instruction in INBOX URGENT for market order 7/30 close OR 7/31 open per slippage tolerance"
+  ],
+
+  "ci_7_30_double_catalyst_note": "Per research/notes/2026-06-27_CI_pre_trigger_playbook_addendum_730_doublerisk.md §1A: SPGI 7/30 Q2 + CI 7/30 was originally same-day double-catalyst. CI 已 SKIP per CIO autonomous 2026-06-27 15:30 BJ (status=skipped_pre_trigger). 同日 risk REMOVED。SPGI Q2 print stands alone 7/30。",
+
+  "monitoring_alerts_pre_print": {
+    "_position_pulse_alerts": "30-min cadence US trading hours; alerts on SPGI vs stop $375 OR -5% intraday drop",
+    "_positions_8k_scan_alerts": "Daily 14:00 BJ; SPGI 8-K filed in 48h pre-print may pre-disclose Q2 negative",
+    "_catalyst_scan_eod_alerts": "Daily 20:00 BJ + 05:00 BJ; SPGI catalysts within 7-day window prominent"
+  },
+
+  "_audit_notes_to_be_added": [],
+
+  "_decision_made_at_7_30_bj_eod": null,
+  "_decision_rationale": null,
+  "_inbox_entry_link": null,
+  "_calibration_resolution_link": null,
+  "_dashboard_render_verify_result_at_7_30_eod": null
+}

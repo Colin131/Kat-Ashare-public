@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kat-ashare.local/schemas/company-fact-index-v1.json",
+  "title": "KAT-Ashare company fact index row",
+  "description": "Facts-only, non-LLM company snapshot. It is neither due diligence nor an investment decision.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "ts_code",
+    "facts",
+    "derived_flags",
+    "change_flags",
+    "freshness",
+    "provenance",
+    "research_state",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "ts_code": {"type": "string", "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"},
+    "facts": {
+      "type": "object",
+      "required": ["identity", "financial_snapshot", "valuation_snapshot", "structured_events"],
+      "properties": {
+        "identity": {
+          "type": "object",
+          "required": [
+            "ts_code",
+            "exchange",
+            "provider_ts_code",
+            "provider_exchange",
+            "provider_listed_member",
+            "local_universe_member"
+          ],
+          "properties": {
+            "ts_code": {"type": "string", "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"},
+            "exchange": {"type": "string"},
+            "provider_ts_code": {"type": ["string", "null"]},
+            "provider_exchange": {"type": ["string", "null"]},
+            "provider_market": {"type": ["string", "null"]},
+            "provider_listed_member": {"type": "boolean"},
+            "local_universe_member": {"type": "boolean"}
+          }
+        },
+        "financial_snapshot": {
+          "type": "object",
+          "required": ["income", "balance_sheet", "cashflow", "indicators"],
+          "properties": {
+            "income": {"type": ["object", "null"]},
+            "balance_sheet": {"type": ["object", "null"]},
+            "cashflow": {"type": ["object", "null"]},
+            "indicators": {"type": ["object", "null"]}
+          }
+        },
+        "valuation_snapshot": {
+          "description": "At most one daily_basic observation; never a time series.",
+          "type": ["object", "null"]
+        },
+        "structured_events": {
+          "type": "object",
+          "required": ["forecast", "express", "dividend"],
+          "properties": {
+            "forecast": {"type": "array", "maxItems": 3, "items": {"type": "object"}},
+            "express": {"type": "array", "maxItems": 3, "items": {"type": "object"}},
+            "dividend": {"type": "array", "maxItems": 3, "items": {"type": "object"}}
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "derived_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "rule",
+          "observed",
+          "source_fields",
+          "applicability",
+          "label_semantics",
+          "investment_judgment",
+          "initial_recall_trigger",
+          "post_bootstrap_change_may_trigger_research"
+        ],
+        "properties": {
+          "label_semantics": {"const": "DESCRIPTIVE_MECHANICAL_LABEL"},
+          "investment_judgment": {"const": false},
+          "initial_recall_trigger": {"const": false},
+          "post_bootstrap_change_may_trigger_research": {"const": true}
+        }
+      }
+    },
+    "change_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "changed_section"]
+      }
+    },
+    "freshness": {"type": "object"},
+    "provenance": {
+      "type": "object",
+      "required": ["provider", "local_identity_source", "provider_symbol", "endpoints", "token_persisted"],
+      "properties": {
+        "provider": {"const": "Tushare"},
+        "provider_symbol": {
+          "type": "object",
+          "required": [
+            "canonical_ts_code",
+            "provider_ts_code",
+            "provider_exchange",
+            "provider_market",
+            "query_alias_used",
+            "mapping_rule"
+          ],
+          "properties": {
+            "canonical_ts_code": {"type": "string", "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"},
+            "provider_ts_code": {"type": ["string", "null"]},
+            "provider_exchange": {"type": ["string", "null"]},
+            "provider_market": {"type": ["string", "null"]},
+            "query_alias_used": {"type": "boolean"},
+            "mapping_rule": {
+              "enum": [
+                "IDENTICAL_TS_CODE",
+                "TUSHARE_BSE_920_BJ_TO_KAT_COMPAT_SH_V1",
+                "NO_CURRENT_PROVIDER_LISTED_SYMBOL"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "token_persisted": {"const": false}
+      }
+    },
+    "research_state": {
+      "type": "object",
+      "required": ["facts_only", "llm_used", "dd_complete", "investment_judgment", "order_instruction"],
+      "properties": {
+        "facts_only": {"const": true},
+        "llm_used": {"const": false},
+        "dd_complete": {"const": false},
+        "investment_judgment": {"const": false},
+        "order_instruction": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "required": ["builder", "facts_sha256", "no_market_series_persisted"],
+      "properties": {
+        "builder": {"const": "scripts/company_fact_index.py"},
+        "facts_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "no_market_series_persisted": {"const": true}
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$comment": "scripts/company_fact_index.py validate also recursively rejects K-line/OHLCV and market-series keys."
+}

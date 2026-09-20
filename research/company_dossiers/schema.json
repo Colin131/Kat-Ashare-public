@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kat-ashare.local/schemas/company-dossier-v1.json",
+  "title": "KAT-Ashare company dossier current card",
+  "description": "Phase 1 structured company dossier. Research triggers are evidence-review triggers, never orders.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "ts_code",
+    "identity",
+    "coverage",
+    "research_snapshot",
+    "valuation_snapshot",
+    "catalysts",
+    "invalidation",
+    "review_schedule",
+    "refs",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "ts_code": {"type": "string", "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"},
+    "identity": {
+      "type": "object",
+      "required": ["ts_code", "code", "exchange", "name", "universe_member", "source"],
+      "properties": {
+        "ts_code": {"type": "string"},
+        "code": {"type": "string", "pattern": "^[0-9]{6}$"},
+        "exchange": {"enum": ["SH", "SZ", "BJ"]},
+        "name": {"type": "string"},
+        "status": {"type": ["string", "null"]},
+        "list_date": {"type": ["string", "null"]},
+        "delist_date": {"type": ["string", "null"]},
+        "sw1_code": {"type": ["string", "null"]},
+        "sw1_name": {"type": ["string", "null"]},
+        "universe_member": {"type": "boolean"},
+        "source": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["status", "is_position", "is_watchlist", "has_formal_research", "research_trigger_is_order"],
+      "properties": {
+        "status": {"enum": ["POSITION", "WATCHLIST", "RESEARCHED", "UNCOVERED"]},
+        "is_position": {"type": "boolean"},
+        "is_watchlist": {"type": "boolean"},
+        "has_formal_research": {"type": "boolean"},
+        "research_trigger_is_order": {"const": false}
+      },
+      "additionalProperties": true
+    },
+    "research_snapshot": {
+      "type": "object",
+      "required": ["file_count", "latest_ref", "latest_date"],
+      "properties": {
+        "file_count": {"type": "integer", "minimum": 0},
+        "latest_ref": {"type": ["string", "null"]},
+        "latest_date": {"type": ["string", "null"], "format": "date"}
+      },
+      "additionalProperties": true
+    },
+    "valuation_snapshot": {
+      "type": "object",
+      "required": ["price_anchor", "as_of"],
+      "properties": {
+        "price_anchor": {"type": ["number", "null"]},
+        "as_of": {"type": ["string", "null"]},
+        "source": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "catalysts": {"type": "array", "items": {"type": "object"}},
+    "invalidation": {"type": "array", "items": {"type": "object"}},
+    "review_schedule": {
+      "type": "object",
+      "required": ["next_review_date", "research_trigger", "order_instruction"],
+      "properties": {
+        "next_review_date": {"type": ["string", "null"], "format": "date"},
+        "research_trigger": {"type": "boolean"},
+        "order_instruction": {"const": false},
+        "reason": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "refs": {
+      "type": "object",
+      "required": ["auto", "manual"],
+      "properties": {
+        "auto": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "manual": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      },
+      "additionalProperties": true
+    },
+    "audit": {
+      "type": "object",
+      "required": ["builder", "source_fingerprint", "field_owners"],
+      "properties": {
+        "builder": {"const": "scripts/company_dossier.py"},
+        "source_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "field_owners": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$comment": "K-line/OHLCV keys and OHLCV-shaped sequences are recursively forbidden by scripts/company_dossier.py validate. Extensions remain allowed so CIO/manual fields can be preserved."
+}

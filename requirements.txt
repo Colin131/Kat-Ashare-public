@@ -1,0 +1,9 @@
+# Data and runtime dependencies. Broker/QMT integration is optional and read-only.
+akshare
+mootdx
+numpy
+pandas
+PyYAML
+requests
+tushare
+yfinance

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kat-ashare://schemas/internal_fill_event.schema.json",
+  "title": "KAT-Ashare Colin-confirmed internal fill event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_type",
+    "fill_id",
+    "side",
+    "filled_at_bj",
+    "reported_at_bj",
+    "symbol",
+    "name",
+    "instrument_type",
+    "settlement_cycle",
+    "qty",
+    "price",
+    "source",
+    "source_ref",
+    "fee_status",
+    "fee_cny",
+    "correction_of"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "event_type": {"enum": ["FILL", "CORRECTION"]},
+    "fill_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{5,127}$"},
+    "side": {"enum": ["BUY", "SELL"]},
+    "filled_at_bj": {"type": "string", "minLength": 16},
+    "reported_at_bj": {"type": "string", "minLength": 16},
+    "symbol": {"type": "string", "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"},
+    "name": {"type": "string", "minLength": 1},
+    "instrument_type": {"enum": ["STOCK", "ETF", "LOF", "BOND", "OTHER"]},
+    "settlement_cycle": {"enum": ["T0", "T1"]},
+    "sellable_on": {"type": ["string", "null"], "format": "date"},
+    "qty": {"type": "integer", "minimum": 1},
+    "price": {"type": "number", "exclusiveMinimum": 0},
+    "source": {"const": "COLIN_CONFIRMED"},
+    "source_ref": {"type": "string", "minLength": 1},
+    "order_ref": {"type": ["string", "null"]},
+    "fee_status": {"enum": ["CONFIRMED", "PENDING_BROKER_STATEMENT"]},
+    "fee_cny": {"type": ["number", "null"], "minimum": 0},
+    "correction_of": {"type": ["string", "null"]},
+    "note": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"fee_status": {"const": "CONFIRMED"}}},
+      "then": {"properties": {"fee_cny": {"type": "number"}}},
+      "else": {"properties": {"fee_cny": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "CORRECTION"}}},
+      "then": {"properties": {"correction_of": {"type": "string", "minLength": 6}}},
+      "else": {"properties": {"correction_of": {"type": "null"}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "side": {"const": "BUY"},
+          "settlement_cycle": {"const": "T1"}
+        },
+        "required": ["side", "settlement_cycle"]
+      },
+      "then": {"required": ["sellable_on"], "properties": {"sellable_on": {"type": "string", "format": "date"}}}
+    }
+  ]
+}

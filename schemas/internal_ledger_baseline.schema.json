@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kat-ashare://schemas/internal_ledger_baseline.schema.json",
+  "title": "KAT-Ashare internal-ledger immutable baseline",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "policy_ref",
+    "captured_at_bj",
+    "baseline_source_ref",
+    "account",
+    "positions",
+    "ordinary_orders"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "policy_ref": {"const": "state/account_truth_policy.json"},
+    "captured_at_bj": {"type": "string", "minLength": 16},
+    "baseline_source_ref": {"type": "string", "minLength": 1},
+    "account": {"type": "object"},
+    "positions": {"type": "object", "required": ["positions"], "properties": {"positions": {"type": "array"}}},
+    "ordinary_orders": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status", "count", "as_of_bj", "source_ref"],
+      "properties": {
+        "status": {"enum": ["UNKNOWN", "COLIN_CONFIRMED"]},
+        "count": {"type": ["integer", "null"], "minimum": 0},
+        "as_of_bj": {"type": "string", "minLength": 16},
+        "source_ref": {"type": "string", "minLength": 1},
+        "note": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "UNKNOWN"}}},
+          "then": {"properties": {"count": {"type": "null"}}},
+          "else": {"properties": {"count": {"type": "integer"}}}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .codex/hooks/language_guard.py",
+            "commandWindows": "python .codex\\hooks\\language_guard.py",
+            "timeout": 10,
+            "statusMessage": "language guard"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/research_phase_hook.py",
+            "commandWindows": "python scripts\\research_phase_hook.py",
+            "timeout": 10,
+            "statusMessage": "research phase restore"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/research_phase_hook.py",
+            "commandWindows": "python scripts\\research_phase_hook.py",
+            "timeout": 10,
+            "statusMessage": "research phase restore"
+          }
+        ]
+      }
+    ]
+  }
+}
